@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio</title>
+</head>
+<body>
+  <div th:fragment="contenido">
+    <div class="text-center py-5 fade-in">
+      <div class="card shadow-lg mx-auto border-0" style="max-width: 600px;">
+        <div class="card-body">
+          <h1 class="mb-3 text-primary">
+            <i class="fas fa-users-cog me-2"></i> Sistema de Gestión de Trabajadores
+          </h1>
+          <p class="lead text-muted">Bienvenido a Mina Naylamp, sistema de gestión con Spring Boot y Thymeleaf.</p>
+          <a class="btn btn-success mt-4" th:href="@{/trabajadores}">
+            <i class="fas fa-list me-1"></i> Ver Lista
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

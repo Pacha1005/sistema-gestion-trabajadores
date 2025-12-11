@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Nuevo Trabajador</title>
+  <script src="/js/auth.js"></script>
+</head>
+
+<body>
+  <div th:fragment="contenido">
+    <div class="p-5">
+      <h2 class="mb-4 text-center text-primary fade-in">
+        <i class="fas" th:classappend="${trabajador.id} == null ? 'fa-user-plus' : 'fa-user-edit'"></i>
+        <span th:text="${titulo}"></span>
+      </h2>
+
+      <div th:if="${error}" class="alert alert-danger alert-dismissible fade show mx-auto fade-in"
+        style="max-width: 500px;" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        <span th:text="${error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <form th:action="@{/trabajadores/guardar}" th:object="${trabajador}" method="post" class="mx-auto fade-in"
+        style="max-width: 500px;">
+        <input type="hidden" th:field="*{id}" />
+
+        <!-- Campo Nombre -->
+        <div class="mb-3">
+          <label class="form-label">
+            <i class="fas fa-user me-1"></i>Nombre <span class="text-danger">*</span>
+          </label>
+          <input type="text" th:field="*{nombre}" class="form-control"
+            th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid' : ''"
+            placeholder="Ingrese el nombre completo">
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">
+            Error en nombre
+          </div>
+        </div>
+
+        <!-- Campo DNI -->
+        <div class="mb-3">
+          <label class="form-label">
+            <i class="fas fa-id-card me-1"></i>DNI <span class="text-danger">*</span>
+          </label>
+          <input type="text" th:field="*{dni}" class="form-control"
+            th:classappend="${#fields.hasErrors('dni')} ? 'is-invalid' : ''" placeholder="12345678" maxlength="8">
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('dni')}" th:errors="*{dni}">
+            Error en DNI
+          </div>
+        </div>
+
+        <!-- Campo Rol -->
+        <div class="mb-3">
+          <label class="form-label">
+            <i class="fas fa-briefcase me-1"></i>Rol <span class="text-danger">*</span>
+          </label>
+          <input type="text" th:field="*{rol}" class="form-control"
+            th:classappend="${#fields.hasErrors('rol')} ? 'is-invalid' : ''"
+            placeholder="Ej: Ingeniero, Supervisor, Gerente">
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('rol')}" th:errors="*{rol}">
+            Error en rol
+          </div>
+        </div>
+
+        <!-- Campo Correo -->
+        <div class="mb-3">
+          <label class="form-label">
+            <i class="fas fa-envelope me-1"></i>Correo <span class="text-danger">*</span>
+          </label>
+          <input type="email" th:field="*{correo}" class="form-control"
+            th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid' : ''" placeholder="ejemplo@correo.com">
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}">
+            Error en correo
+          </div>
+        </div>
+
+        <!-- Campo Observación -->
+        <div class="mb-3">
+          <label class="form-label">
+            <i class="fas fa-comment-alt me-1"></i>Observación
+          </label>
+          <textarea th:field="*{observacion}" class="form-control"
+            th:classappend="${#fields.hasErrors('observacion')} ? 'is-invalid' : ''" rows="3"
+            placeholder="Observaciones, experiencia, notas..."></textarea>
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('observacion')}" th:errors="*{observacion}">
+            Error en observación
+          </div>
+          <small class="form-text text-muted">Opcional. Máximo 500 caracteres</small>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-success">
+            <i class="fas fa-save me-1"></i> Guardar
+          </button>
+          <a class="btn btn-secondary ms-2" th:href="@{/trabajadores}">
+            <i class="fas fa-arrow-left me-1"></i> Cancelar
+          </a>
+        </div>
+      </form>
+    </div>
+
+  </div>
+  
+</body>
+
+
+</html>

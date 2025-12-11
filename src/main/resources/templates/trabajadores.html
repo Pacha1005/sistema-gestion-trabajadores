@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Trabajadores</title>
+</head>
+
+<body>
+
+  <div th:fragment="contenido">
+    <div class="p-5">
+      <h2 class="mb-4 text-center text-primary fade-in">
+        <i class="fas fa-users me-2"></i> Lista de Trabajadores
+      </h2>
+      <div class="d-flex justify-content-between align-items-center mb-4">
+    
+    
+    
+    <a href="/trabajadores/nuevo" class="btn btn-success btn-nuevo" style="display: none;">
+        <i class="fas fa-plus me-1"></i> Nuevo Trabajador
+    </a>
+</div>
+
+<script>
+    
+    if (obtenerToken() && obtenerRoles().includes("ADMIN")) {
+        document.querySelector(".btn-nuevo").style.display = "inline-block";
+    }
+</script>
+
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 fade-in">
+
+        <div class="col" th:each="trabajador : ${trabajadores}">
+          <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+              <h5 class="card-title">
+                <i class="fas fa-user me-2"></i>
+                <span th:text="${trabajador.nombre}">Nombre</span>
+              </h5>
+
+              <p class="card-text">
+                <strong>DNI:</strong> <span th:text="${trabajador.dni}"></span><br>
+                <strong>Rol:</strong> <span th:text="${trabajador.rol}"></span><br>
+                <strong>Correo:</strong> <span th:text="${trabajador.correo}"></span><br>
+                <strong>Observación:</strong> <span th:text="${trabajador.observacion}"></span>
+              </p>
+            </div>
+
+            <div class="card-footer d-flex justify-content-between">
+              <a class="btn btn-sm btn-warning btn-edit"
+                 th:href="@{'/trabajadores/editar/' + ${trabajador.id}}">
+                <i class="fas fa-edit"></i> Editar
+              </a>
+
+              <button type="button" class="btn btn-danger btn-sm btn-delete"
+                      data-bs-toggle="modal"
+                      data-bs-target="#modalEliminar"
+                      th:attr="data-id=${trabajador.id}, data-nombre=${trabajador.nombre}">
+                <i class="fas fa-trash"></i> Eliminar
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+
+  <!-- Ocultar botones si no hay token -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        // Ocultar botones
+        document.querySelectorAll(".btn-edit, .btn-delete").forEach(btn => {
+            btn.style.display = "none";
+        });
+    } else {
+        // Si hay token, agregar listener para redirigir si expira
+        document.querySelectorAll(".btn-edit, .btn-delete").forEach(btn => {
+            btn.addEventListener("click", function(e) {
+                if (!localStorage.getItem("token")) {
+                    e.preventDefault();
+                    window.location.href = "/login";
+                }
+            });
+        });
+    }
+});
+
+  </script>
+
+</body>
+</html>

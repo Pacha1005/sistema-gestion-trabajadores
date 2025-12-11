@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${titulo} ?: 'Sistema de Gestión'">Sistema de Gestión</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/all.min.css}">
+  <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+  <script th:src="@{/js/main.js}"></script>
+
+  <style>
+    body {
+      background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    }
+
+    .fade-slide {
+      animation: fadeSlide 0.8s ease-in-out;
+    }
+
+    @keyframes fadeSlide {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-dark px-3" style="background-color:#D45500;">
+    <button id="btnLogout" class="btn btn-outline-light btn-sm" style="display: none;" onclick="logout()">
+                <i class="fas fa-sign-out-alt me-1"></i> Cerrar Sesión
+            </button>
+    <div>
+      <a class="btn btn-success btn-sm" th:href="@{/trabajadores/nuevo}">
+        <i class="fas fa-user-plus me-1"></i> Nuevo
+      </a>
+    </div>
+  </nav>
+
+  <div class="container mt-3" th:if="${mensaje}">
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="fas fa-check-circle me-2"></i>
+      <span th:text="${mensaje}">Operación exitosa</span>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  </div>
+
+  <!-- Contenido dinámico -->
+  <main th:replace="~{${contenido} :: ${fragmento}}"></main>
+
+  <!-- Modal eliminar -->
+  <div class="modal fade" id="modalEliminar" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title">
+            <i class="fas fa-exclamation-triangle me-2"></i>Confirmar Eliminación
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <p>¿Está seguro que desea eliminar al trabajador?</p>
+          <p class="text-muted"><strong id="nombreTrabajador"></strong></p>
+          <p class="text-danger small mt-2">
+            <i class="fas fa-info-circle"></i> Esta acción no se puede deshacer.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times me-1"></i>Cancelar
+          </button>
+          <a id="btnConfirmarEliminar" href="#" class="btn btn-danger">
+            <i class="fas fa-trash me-1"></i>Confirmar
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-light text-muted text-center border-top py-2 mt-auto">
+    <small>&copy; 2025 Mina Naylamp · Sistema de Gestión de Trabajadores</small>
+  </footer>
+
+  <!-- AUTH para manejar token -->
+  <script src="/js/auth.js"></script>
+  <script>
+    
+    document.addEventListener("DOMContentLoaded", function() {
+        const token = obtenerToken();
+        const username = localStorage.getItem("username");
+        
+        if (token) {
+            document.getElementById("btnLogout").style.display = "inline-block";
+            document.getElementById("username-display").style.display = "inline-block";
+            document.getElementById("username-text").textContent = username || "Usuario";
+        }
+    });
+</script>
+
+</body>
+</html>

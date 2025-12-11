@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar Sesión</title>
+
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/all.min.css}">
+  <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+
+  <style>
+    body {
+      background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    }
+
+    .fade-slide {
+      animation: fadeSlide 0.8s ease;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary {
+      background-color: #D45500;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #b74700;
+      transform: scale(1.03);
+    }
+  </style>
+
+</head>
+
+<body class="d-flex justify-content-center align-items-center min-vh-100">
+
+  <div class="card p-4 fade-slide" style="width: 360px;">
+    <div class="text-center mb-3">
+      <i class="fas fa-user-lock fa-3x text-primary mb-2"></i>
+      <h3 class="fw-bold text-primary">Iniciar Sesión</h3>
+      <p class="text-muted small">Acceso restringido — Mina Naylamp</p>
+    </div>
+
+    <!-- MENSAJE DE ERROR -->
+    <div id="error-msg" style="display:none;" class="alert alert-danger text-center py-2">
+      <i class="fas fa-exclamation-circle me-1"></i>
+      Usuario o contraseña incorrectos
+    </div>
+
+    <form id="loginForm">
+      <div class="mb-3">
+        <label class="form-label"><i class="fas fa-user me-1"></i>Usuario</label>
+        <input type="text" id="username" name="username" class="form-control" placeholder="Nombre de usuario" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><i class="fas fa-lock me-1"></i>Contraseña</label>
+        <input type="password" id="password" name="password" class="form-control" placeholder="Escriba su contraseña" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 mt-2">
+        <i class="fas fa-sign-in-alt me-1"></i> Ingresar
+      </button>
+    </form>
+
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+        
+        const errorMsg = document.getElementById("error-msg");
+        errorMsg.style.display = "none";
+
+        try {
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, password })
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+
+                // Guardar en localStorage
+                localStorage.setItem("token", data.token);
+                localStorage.setItem("roles", JSON.stringify(data.roles));
+                localStorage.setItem("username", data.username);
+
+                
+                document.cookie = `token=${data.token}; path=/; SameSite=Lax`;
+
+                console.log("✅ Login exitoso. Token guardado en localStorage y cookie.");
+                
+                // Redirigir a trabajadores
+                window.location.href = "/trabajadores";
+
+            } else {
+                errorMsg.style.display = "block";
+                console.error("❌ Error en login:", response.status);
+            }
+            
+        } catch (error) {
+            console.error("❌ Error de conexión:", error);
+            errorMsg.textContent = "Error de conexión con el servidor";
+            errorMsg.style.display = "block";
+        }
+    });
+    
+});
+</script>
+
+
+
+
+</body>
+</html>
